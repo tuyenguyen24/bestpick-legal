@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BestPick — Chính sách quyền riêng tư</title>
+  <style>
+    :root { color-scheme: light dark; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.65;
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 40px 20px 80px;
+      color: #1a1a1a;
+      background: #ffffff;
+    }
+    @media (prefers-color-scheme: dark) {
+      body { color: #e8e8e8; background: #0d0d0d; }
+      a { color: #7aa2ff; }
+      .meta { color: #999; }
+      code { background: #1e1e1e; }
+    }
+    h1 { font-size: 1.8rem; margin-bottom: 4px; }
+    h2 { font-size: 1.25rem; margin-top: 2rem; border-bottom: 1px solid rgba(128,128,128,0.25); padding-bottom: 6px; }
+    .meta { color: #666; font-size: 0.9rem; margin-bottom: 2rem; }
+    a { color: #2a5bd7; }
+    code { background: #f1f1f1; padding: 2px 6px; border-radius: 4px; font-size: 0.9em; }
+    ul { padding-left: 1.3rem; }
+    li { margin: 6px 0; }
+    .highlight { font-weight: 600; }
+  </style>
+</head>
+<body>
+  <h1>Chính sách quyền riêng tư — BestPick</h1>
+  <p class="meta">
+    Ứng dụng: BestPick (<code>com.snape1987.bestpick</code>)<br />
+    Cập nhật lần cuối: 01/06/2026
+  </p>
+
+  <p>
+    BestPick là trợ lý ảnh chạy <span class="highlight">ngay trên thiết bị của bạn</span>.
+    Toàn bộ việc quét, phân tích và nhận diện ảnh (tìm ảnh trùng, ảnh mờ, ảnh chụp màn hình,
+    gom ảnh theo chuyến đi) đều được xử lý cục bộ trên điện thoại.
+    Chúng tôi <span class="highlight">không bao giờ</span> tải ảnh, video hay vị trí của bạn lên máy chủ.
+  </p>
+
+  <h2>1. Dữ liệu chúng tôi KHÔNG thu thập</h2>
+  <ul>
+    <li><span class="highlight">Ảnh và video:</span> không bao giờ rời khỏi thiết bị. Mọi xử lý AI (perceptual hash, phát hiện mờ, gắn nhãn bằng ML Kit trên máy) chạy hoàn toàn cục bộ.</li>
+    <li><span class="highlight">Vị trí / GPS:</span> toạ độ trong ảnh chỉ dùng để gom ảnh theo chuyến đi ngay trên máy, không gửi đi đâu. Tên địa điểm được tra cứu qua bộ Geocoder của hệ điều hành.</li>
+    <li><span class="highlight">Danh tính cá nhân:</span> không có đăng nhập, không thu thập email, tên hay danh bạ.</li>
+    <li><span class="highlight">Phân tích / theo dõi:</span> không tích hợp SDK analytics, quảng cáo, báo lỗi (crash reporting) hay telemetry nào.</li>
+  </ul>
+
+  <h2>2. Dữ liệu chúng tôi xử lý cục bộ (không rời máy)</h2>
+  <ul>
+    <li>Số liệu nội bộ: hạn mức dọn ảnh (quota), chuỗi điểm danh hằng ngày, danh sách "Để dành xem sau".</li>
+    <li>Cài đặt: chế độ sáng/tối, các tuỳ chọn của bạn.</li>
+  </ul>
+  <p>Những dữ liệu này được lưu trong vùng riêng của ứng dụng (SharedPreferences và SQLite) và bị xoá khi bạn gỡ ứng dụng.</p>
+
+  <h2>3. Dữ liệu duy nhất rời thiết bị: xác minh giao dịch</h2>
+  <p>
+    Khi bạn mua gói trong ứng dụng (In-App Purchase qua Google Play Billing), để chống gian lận
+    và cấp đúng quyền lợi, chúng tôi gửi <span class="highlight">thông tin giao dịch</span> tới máy chủ
+    xác minh của chúng tôi (Supabase). Cụ thể gồm:
+  </p>
+  <ul>
+    <li>Mã sản phẩm (<code>product_id</code>)</li>
+    <li>Mã xác nhận mua hàng của Google Play (<code>purchase_token</code>)</li>
+    <li>Mã đơn hàng (<code>order_id</code>)</li>
+    <li>Nền tảng (<code>platform</code>: android/ios)</li>
+    <li>Một mã thiết bị nội bộ dùng để gắn giao dịch với máy (không phải mã phần cứng hay mã quảng cáo)</li>
+  </ul>
+  <p>
+    Dữ liệu này <span class="highlight">không bao gồm</span> ảnh, vị trí hay thông tin thanh toán của bạn —
+    chi tiết thẻ/thanh toán do Google Play xử lý, chúng tôi không bao giờ nhìn thấy.
+    Toàn bộ truyền tải được mã hoá qua HTTPS/TLS.
+  </p>
+
+  <h2>4. Chia sẻ với bên thứ ba</h2>
+  <p>
+    Chúng tôi <span class="highlight">không</span> bán hay chia sẻ dữ liệu của bạn cho bên thứ ba vì mục đích
+    quảng cáo hay tiếp thị. Thông tin giao dịch chỉ được gửi tới nhà cung cấp hạ tầng của chúng tôi
+    (Supabase, đóng vai trò nhà cung cấp dịch vụ) phục vụ riêng việc xác minh mua hàng.
+  </p>
+
+  <h2>5. Quyền của bạn &amp; xoá dữ liệu</h2>
+  <p>
+    Vì gần như mọi dữ liệu nằm trên máy của bạn, gỡ ứng dụng sẽ xoá toàn bộ dữ liệu cục bộ.
+    Để yêu cầu xoá bản ghi giao dịch lưu trên máy chủ xác minh, vui lòng liên hệ chúng tôi qua email bên dưới.
+  </p>
+
+  <h2>6. Quyền truy cập (permissions)</h2>
+  <ul>
+    <li><code>READ_MEDIA_IMAGES</code> / <code>READ_MEDIA_VIDEO</code> / <code>ACCESS_MEDIA_LOCATION</code>: đọc thư viện ảnh để phân tích cục bộ.</li>
+    <li><code>INTERNET</code>: chỉ dùng cho xác minh giao dịch và mở liên kết khi bạn chủ động bấm.</li>
+    <li><code>com.android.vending.BILLING</code>: thanh toán trong ứng dụng qua Google Play.</li>
+  </ul>
+
+  <h2>7. Trẻ em</h2>
+  <p>BestPick không hướng tới trẻ em và không cố ý thu thập dữ liệu của trẻ em.</p>
+
+  <h2>8. Thay đổi chính sách</h2>
+  <p>Khi cập nhật chính sách, chúng tôi sẽ thay đổi ngày "Cập nhật lần cuối" ở đầu trang này.</p>
+
+  <h2>9. Liên hệ</h2>
+  <p>Mọi thắc mắc về quyền riêng tư hoặc yêu cầu xoá dữ liệu, vui lòng liên hệ:
+    <a href="mailto:me.khoisukem@gmail.com">me.khoisukem@gmail.com</a>
+  </p>
+</body>
+</html>
